@@ -1,0 +1,153 @@
+[
+  {
+    "name": "типовий",
+    "raw": {},
+    "link": "?c=2c6190f07822096c72c2838083"
+  },
+  {
+    "name": "посилений, висувна, защіпка, перегородки з об'єднанням",
+    "raw": {
+      "type": "reinforced",
+      "lid": {
+        "type": "sliding"
+      },
+      "magnets": {
+        "enabled": false
+      },
+      "handle": {
+        "enabled": false
+      },
+      "latch": {
+        "enabled": true
+      },
+      "dividers": {
+        "type": "fixed",
+        "rows": 2,
+        "cols": 3,
+        "removed": [
+          "h0_0"
+        ],
+        "scoop": true
+      }
+    },
+    "link": "?c=2c6590f078e4864dabd3abba5251420087"
+  },
+  {
+    "name": "захищений, завіси, 2 замки (ребра вручну у виведеному записі 0xE — відкриваються як авто)",
+    "raw": {
+      "type": "rugged",
+      "length": 154,
+      "width": 115,
+      "height": 50,
+      "lid": {
+        "type": "hingeBolt"
+      },
+      "handle": {
+        "enabled": false
+      },
+      "latch": {
+        "enabled": true,
+        "sides": {
+          "front": true,
+          "left": false,
+          "right": false
+        },
+        "perLong": 2
+      }
+    },
+    "link": "?c=2c6a197ca021065132c96d521d7d20620da"
+  },
+  {
+    "name": "складна ручка з гайкою, бічні складні, лоток",
+    "raw": {
+      "height": 60,
+      "handle": {
+        "enabled": true,
+        "type": "fold",
+        "nut": true
+      },
+      "sideHandles": {
+        "enabled": true,
+        "type": "fold",
+        "nut": false
+      },
+      "tray": {
+        "enabled": true
+      }
+    },
+    "link": "?c=2c6190f0c822096c74f2838072c4881411b6102941007d"
+  },
+  {
+    "name": "стійки 2 плати, вушка, перфорація, отвори для рук",
+    "raw": {
+      "standoffs": {
+        "enabled": true,
+        "boards": [
+          {
+            "size": "M3",
+            "hole": "insert",
+            "count": 4
+          },
+          {
+            "size": "M2",
+            "hole": "self",
+            "count": 2,
+            "x": 20
+          }
+        ]
+      },
+      "screws": {
+        "enabled": true,
+        "left": 1,
+        "right": 1
+      },
+      "perforation": {
+        "enabled": true,
+        "pattern": "hex"
+      },
+      "handHoles": {
+        "enabled": true
+      }
+    },
+    "link": "?c=2c6190f07822096c72c283a50a2141a6c9a068c3d7d7d0068c3c8d7d7a20a192681425003d"
+  },
+  {
+    "name": "захищений, защіпки з гачком, ребра вручну (крок, від кута)",
+    "raw": {
+      "type": "rugged",
+      "length": 154,
+      "width": 115,
+      "height": 50,
+      "lid": {
+        "type": "hingeBolt"
+      },
+      "handle": {
+        "enabled": false
+      },
+      "latch": {
+        "enabled": true,
+        "style": "clip",
+        "sides": {
+          "front": true,
+          "left": false,
+          "right": false
+        },
+        "perLong": 2
+      },
+      "ribs": {
+        "manual": true,
+        "long": {
+          "count": 6,
+          "pitch": 15,
+          "offset": 12
+        },
+        "short": {
+          "count": 3,
+          "pitch": 20,
+          "offset": 18
+        }
+      }
+    },
+    "link": "?c=2c6a197ca021065132c96d523d7f00d03058c18812093"
+  }
+]

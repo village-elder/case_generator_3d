@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс-конструктор — STL генератор</title>
+  <meta name="description" content="Параметричний конструктор кейсів для 3D-друку: кришки на завісах і висувні, защіпки, ручки, перегородки й лоток, кріплення. Експорт у STL прямо в браузері.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191B'/%3E%3Cg fill='none' stroke='%23F08A5D' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 11l10-5 10 5v10l-10 5-10-5z'/%3E%3Cpath d='M6 11l10 5 10-5M16 16v10'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
+        <span class="brand-name disp">Кейс·конструктор</span>
+        <span class="brand-ver mono">v%VITE_APP_VERSION%</span>
+      </div>
+      <nav class="actions" aria-label="Дії">
+        <button class="btn btn-g" type="button" id="templates" aria-label="Шаблони — новий кейс"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lbl">Шаблони</span></button>
+        <button class="btn btn-g" type="button" id="share" aria-label="Поділитися посиланням"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lbl" id="share-label">Поділитися</span></button>
+        <button class="btn btn-g" type="button" id="reset" aria-label="Скинути параметри"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg><span class="lbl">Скинути</span></button>
+        <a class="btn btn-g" id="repo" href="https://github.com/village-elder/case_generator_3d" target="_blank" rel="noopener" aria-label="Код на GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="lbl">Код на GitHub</span></a>
+        <!-- Телефон (макет 04): «Скинути» й GitHub — у меню разом із видимістю деталей. -->
+        <button class="btn btn-g menu-btn" type="button" id="menu-btn" aria-label="Меню: видимість деталей, скинути, GitHub" aria-haspopup="true" aria-expanded="false" aria-controls="vis-menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </nav>
+    </header>
+
+    <div class="main">
+      <section class="vp" id="viewport" aria-label="3D-прев’ю моделі">
+        <div class="vp-tags">
+          <span class="tag-type" id="type-tag">Звичайний</span>
+          <span class="tag-dims mono" id="dims-tag">—</span>
+        </div>
+        <!-- Праворуч угорі: видимість деталей, під нею — вісь орієнтації (додає прев'ю). -->
+        <div class="vp-overlay">
+          <div class="vis-menu" id="vis-menu">
+            <div class="parts" id="parts" role="group" aria-label="Видимість деталей"></div>
+            <div class="menu-extra">
+              <button type="button" class="part" id="m-vis-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="part-label">Видимість деталей</span><span class="mseg-hid mono" id="m-vis-hidden" hidden></span></button>
+              <button type="button" class="part" id="m-lift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v3H4zM5 15h14v5H5z"/><path d="M12 2v3M10 4l2-2 2 2"/></svg><span class="part-label" id="m-lift-label">Рознести кришку</span></button>
+              <div class="parts-sep"></div>
+              <button type="button" class="part" id="m-reset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg><span class="part-label">Скинути параметри</span></button>
+              <a class="part" id="m-repo" href="https://github.com/village-elder/case_generator_3d" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span class="part-label">Код на GitHub</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="parts-empty" id="parts-empty" role="status" hidden>Усі деталі сховано<button class="btn btn-p" type="button">Показати все</button></div>
+
+        <div class="vp-status" id="vp-status" role="status" hidden><span class="spin w"></span><span id="vp-status-text">Завантажую геометричне ядро…</span></div>
+
+        <div class="toolbar" role="toolbar" aria-label="Керування прев’ю">
+          <button class="ibtn" type="button" data-view="rotate" aria-label="Повернути ліворуч"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 15.2C5.2 14.6 3 13.4 3 12c0-1.9 4-3.5 9-3.5s9 1.6 9 3.5c0 1.5-2.6 2.8-6.3 3.3"/><path d="M16.7 13.3l-2 2 2 2"/><path d="M12 3v3.5"/><path d="M12 17.5V21"/></svg></button>
+          <button class="ibtn" type="button" data-view="zoom-in" aria-label="Наблизити"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></button>
+          <button class="ibtn" type="button" data-view="zoom-out" aria-label="Віддалити"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8 11h6"/></svg></button>
+          <button class="ibtn" type="button" data-view="fit" aria-label="Вписати модель"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button class="ibtn" type="button" data-view="wire" aria-label="Каркасний вигляд" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10" stroke-dasharray="2 2"/></svg></button>
+        </div>
+
+        <div class="nogl" id="nogl" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8FC1E8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z" stroke-dasharray="2 2"/></svg>
+          <div>
+            <p class="nogl-title">Браузер не показує 3D</p>
+            <p class="nogl-text">Параметри й експорт працюють — STL генерується без прев’ю. Спробуйте інший браузер або ввімкніть апаратне прискорення.</p>
+          </div>
+        </div>
+
+        <!-- Шторка на весь екран: прев'ю — смужка; торкання — шторка до половини. -->
+        <button class="vp-peek" id="vp-peek" type="button" aria-label="Прев'ю моделі: торкніться, щоб згорнути шторку до половини"><span class="vp-peek-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>показати модель</span></button>
+
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel" aria-label="Параметри моделі">
+        <button class="sheet-grip" id="sheet-grip" type="button" aria-expanded="false" aria-label="Параметри моделі: половина екрана. Торкніться, щоб розгорнути на весь екран"></button>
+        <!-- Згорнута шторка (макет 04): назва, підсумок, комплект; торкання — до половини. -->
+        <button class="sheet-peek" id="sheet-peek" type="button" aria-label="Параметри моделі: згорнуто. Торкніться, щоб розгорнути до половини">
+          <span class="peek-text"><span class="peek-title">Параметри</span><span class="peek-sum mono" id="peek-sum"></span></span>
+          <span class="peek-badges"><span class="bp bp-print mono" id="peek-print"></span><span class="bp bp-buy mono" id="peek-buy"></span></span>
+          <span class="peek-up" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>
+        </button>
+        <!-- Телефон (макет 04): режим шторки — параметри чи видимість деталей. -->
+        <div class="sheet-mode" role="tablist" aria-label="Режим шторки">
+          <button class="mseg on" id="mode-params" type="button" role="tab" aria-selected="true">Параметри</button>
+          <button class="mseg" id="mode-vis" type="button" role="tab" aria-selected="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Видимість<span class="mseg-hid mono" id="mode-hidden" hidden></span></button>
+        </div>
+        <div class="hid-banner" id="hid-banner" role="status" hidden><span id="hid-text"></span><button type="button" id="hid-show">Показати</button></div>
+        <div class="m-vis" id="m-vis">
+          <div class="m-vis-head"><span class="disp">Видимість деталей</span><span class="mono" id="m-vis-count"></span></div>
+          <div class="m-vis-list" id="m-vis-list" role="group" aria-label="Видимість деталей"></div>
+        </div>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Розділи параметрів" aria-orientation="vertical"></nav>
+        <div class="panel-col">
+        <div class="panel-scroll" id="panel"></div>
+        <footer class="panel-foot">
+          <div class="alert warn" id="big-warn" role="alert" hidden></div>
+          <div class="foot-row">
+            <div class="foot-meta">
+              <span class="mono foot-dims" id="foot-dims">—</span>
+            </div>
+            <button class="btn btn-p btn-export" type="button" id="export"><span class="export-inner"></span></button>
+          </div>
+        </footer>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <dialog class="modal" id="export-dialog" aria-labelledby="exp-title">
+    <form method="dialog">
+      <div class="modal-head">
+        <h2 id="exp-title" class="disp">Завантажити STL</h2>
+        <button type="button" class="modal-x" data-close aria-label="Закрити"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="exp-zip">
+        <span class="exp-zip-title">Архів ZIP — кожна деталь окремим STL, уже покладена на стіл для друку</span>
+        <span class="exp-zip-files mono" data-parts></span>
+      </div>
+      <div class="fname">
+        <label for="exp-name">Назва файлу</label>
+        <input id="exp-name" class="mono" name="fileName" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-s" data-close>Скасувати</button>
+        <button type="submit" class="btn btn-p">Завантажити</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

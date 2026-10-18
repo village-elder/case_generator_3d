@@ -1,0 +1,33 @@
+{
+  "name": "case-generator-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Кейс-конструктор — параметричний кейс для 3D-друку з експортом у STL (TypeScript + Vite)",
+  "homepage": "https://village-elder.github.io/case_generator_3d/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/village-elder/case_generator_3d.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "docs:codec": "CODEC_DOC=write vitest run tests/codec.test.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "manifold-3d": "^3.5.4",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "@types/three": "^0.186.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.2"
+  }
+}
