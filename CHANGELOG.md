@@ -3,7 +3,7 @@
 Формат — за [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/),
 версіювання — за [Semantic Versioning](https://semver.org/lang/uk/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-03
 
 ### Змінено
 
@@ -39,4 +39,5 @@
 - 12 шаблонів, прев'ю з рознесенням деталей і покупним кріпленням,
   мобільний інтерфейс.
 
+[1.0.1]: https://github.com/village-elder/case_generator_3d/releases/tag/v1.0.1
 [1.0.0]: https://github.com/village-elder/case_generator_3d/releases/tag/v1.0.0

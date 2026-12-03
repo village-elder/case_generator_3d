@@ -1,6 +1,6 @@
 {
   "name": "case-generator-3d",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Кейс-конструктор — параметричний кейс для 3D-друку з експортом у STL (TypeScript + Vite)",
