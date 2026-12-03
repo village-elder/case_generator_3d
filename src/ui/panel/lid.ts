@@ -119,7 +119,7 @@ export class LidSection implements Section {
     this.hingeAxle = ui.num("p-hinge-axle", "Ø осі", HINGE_AXLE, (p, v) => (p.lid.hingeAxle = v));
     this.hingeGap = ui.pick(HINGE_PRINT_GAPS, mm, (p, v) => (p.lid.hingeGap = v));
     this.hingeNut = ui.nut((p, v) => (p.lid.hingeNut = v));
-    this.hingeBoltRow = labeled("Болт-вісь", this.hingeBolt);
+    this.hingeBoltRow = labeled("Гвинт-вісь", this.hingeBolt);
     this.hingeNutRow = labeled("Гайка", this.hingeNut);
     this.hingeGapRow = labeled("Зазор", this.hingeGap);
     this.hingeCount = ui.pick(HINGE_COUNTS, (v) => `${v} шт`, (p, v) => (p.lid.hingeCount = v));
@@ -239,7 +239,7 @@ function lidInfo(p: CaseParams, d: Derived): InfoRows {
     return [
       ["Завіс", `${d.hinge.xs.length}, задня довга сторона`],
       ["Отвір / гайка", `Ø${formatMm(HINGE_HARDWARE[p.lid.hingeBolt].hole)} + шестигр. гніздо`],
-      ["Довжина болта", `${p.lid.hingeBolt} × ${d.hinge.boltLength} мм`],
+      ["Довжина гвинта", `${p.lid.hingeBolt} × ${d.hinge.boltLength} мм`],
       ["Деталі STL", parts],
     ];
   if (type === "sliding")

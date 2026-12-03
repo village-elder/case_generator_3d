@@ -224,8 +224,8 @@ export const FEATURES: FeatureDef[] = [
       { key: "lid.slideGap", label: "Зазор паза / напрямної", type: oneOf(SLIDE_GAPS), when: { label: "висувна чи насувна", test: lidIs("sliding", "slideCap") } },
       { key: "lid.slideDetent", label: "Фіксатор", type: bool, when: { label: "висувна чи насувна", test: lidIs("sliding", "slideCap") } },
       { key: "lid.slideFinger", label: "Виїмка / рифлення під палець", type: bool, when: { label: "висувна чи насувна", test: lidIs("sliding", "slideCap") } },
-      { key: "lid.hingeBolt", label: "Болт-вісь", type: oneOf(HINGE_BOLTS), when: { label: "завіси з болтами", test: lidIs("hingeBolt") } },
-      { key: "lid.hingeNut", label: "Болт у гайку", type: bool, when: { label: "завіси з болтами", test: lidIs("hingeBolt") } },
+      { key: "lid.hingeBolt", label: "Гвинт-вісь", type: oneOf(HINGE_BOLTS), when: { label: "завіси з гвинтами", test: lidIs("hingeBolt") } },
+      { key: "lid.hingeNut", label: "Гвинт у гайку", type: bool, when: { label: "завіси з гвинтами", test: lidIs("hingeBolt") } },
       { key: "lid.hingeWidth", label: "Ширина завіси", type: range(HINGE_WIDTH), when: { label: "завіси", test: (p) => isHinged(p.lid.type) } },
       { key: "lid.hingeAxle", label: "Ø осі", type: range(HINGE_AXLE), when: { label: "друковані завіси", test: lidIs("hingePrinted") } },
       { key: "lid.hingeGap", label: "Зазор завіси", type: oneOf(HINGE_PRINT_GAPS), when: { label: "друковані завіси", test: lidIs("hingePrinted") } },
@@ -242,8 +242,8 @@ export const FEATURES: FeatureDef[] = [
     ],
     // Дописано згодом — у кінці запису (старі посилання: 2 завіси, рівномірно).
     tail: [
-      { key: "lid.hingeCount", label: "Кількість завіс", type: oneOf(HINGE_COUNTS), when: { label: "завіси з болтами", test: lidIs("hingeBolt") } },
-      { key: "lid.hingePitch", label: "Між осями завіс (0 — рівномірно)", type: range(HINGE_PITCH), when: { label: "завіси з болтами", test: lidIs("hingeBolt") } },
+      { key: "lid.hingeCount", label: "Кількість завіс", type: oneOf(HINGE_COUNTS), when: { label: "завіси з гвинтами", test: lidIs("hingeBolt") } },
+      { key: "lid.hingePitch", label: "Між осями завіс (0 — рівномірно)", type: range(HINGE_PITCH), when: { label: "завіси з гвинтами", test: lidIs("hingeBolt") } },
     ],
   },
   {

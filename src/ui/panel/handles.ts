@@ -257,8 +257,8 @@ function sideHandlesInfo(p: CaseParams, d: Derived): InfoRows {
       ["Як складається", "донизу, уздовж стінки; фіксатор у 0° і 90°"],
       ["Друк", `дужка${x} пласко; вушка — разом із корпусом`],
       shd.thin
-        ? ["Вісь", `болт ${sh.screw} × ${shd.bolt} на кожну ногу: головка ззовні, у різьбу в обох вушках ${formatMm(shd.seg)} мм — як у завіс захищеного`]
-        : ["Вісь", `болт ${sh.screw} × ${shd.bolt} ${shd.nutOn ? "+ гайка" : "у різьбу у вушку"} на кожну ногу, як у завіс`],
+        ? ["Вісь", `гвинт ${sh.screw} × ${shd.bolt} на кожну ногу: головка ззовні, у різьбу в обох вушках ${formatMm(shd.seg)} мм — як у завіс захищеного`]
+        : ["Вісь", `гвинт ${sh.screw} × ${shd.bolt} ${shd.nutOn ? "+ гайка" : "у різьбу у вушку"} на кожну ногу, як у завіс`],
       ["Дужка", `${formatMm(shd.bail)} × ${formatMm(shd.arm)} мм, товщина ${formatMm(shd.T)}`],
       ["Габарит по довжині", `складені ${formatMm(d.outer.length)} мм · розкладені ${formatMm(d.outer.length + n * (shd.reach - shd.protrude))} мм`],
     ];

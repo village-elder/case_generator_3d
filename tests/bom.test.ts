@@ -40,6 +40,17 @@ describe("комплект", () => {
     expect(c.print).toBe(b.print.reduce((a, x) => a + x.q, 0));
   });
 
+  it("однакові гвинти й гайки — одним рядком із сумою й призначенням кожного", () => {
+    const p = effectiveParams(normalizeParams({ lid: { type: "hingeBolt" }, latch: { enabled: true } }));
+    const d = deriveGeometry(p);
+    const b = bom(p, d);
+    const keys = b.buy.map((x) => `${x.name} ${x.spec}`);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(b.buy.some((x) => x.name.startsWith("Болт"))).toBe(false);
+    const nuts = b.buy.filter((x) => x.name === "Гайка DIN 934");
+    for (const n of nuts) if (n.why.includes(";")) expect(n.why).toMatch(/ — \d+; /);
+  });
+
   it("без кришки й без кріплень — нічого не докупити", () => {
     const p = effectiveParams(normalizeParams({ lid: { type: "none" }, magnets: { enabled: false }, handle: { enabled: false } }));
     const b = bom(p, deriveGeometry(p));

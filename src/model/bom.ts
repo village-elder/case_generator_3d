@@ -1,7 +1,8 @@
 /**
  * src/model/bom.ts — «Комплект» (артборд 03, вкладка внизу панелі): що
  * друкується (файли архіву, кількість, як класти на стіл) і що докупити
- * (магніти, болти, гвинти, гайки, термовставки — розмір, кількість, навіщо).
+ * (магніти, гвинти, гайки, термовставки — розмір, кількість, навіщо).
+ * Однакові покупні деталі (назва + розмір) зводяться в один рядок.
  * Рахується з тих самих параметрів, що й модель (effectiveParams + Derived);
  * текстова версія кладеться в ZIP як комплект.txt.
  */
@@ -79,7 +80,7 @@ export function bom(p0: CaseParams, d0: Derived): Bom {
   }
   if (d.hinge && !d.hinge.printed) {
     const n = d.hinge.xs.length;
-    buy.push({ name: "Болт DIN 912", spec: `${p.lid.hingeBolt} × ${d.hinge.boltLength}`, q: n, why: d.hinge.fin ? "вісь завіс (у різьбу у вушках кришки)" : "вісь завіс" });
+    buy.push({ name: "Гвинт DIN 912", spec: `${p.lid.hingeBolt} × ${d.hinge.boltLength}`, q: n, why: d.hinge.fin ? "вісь завіс (у різьбу у вушках кришки)" : "вісь завіс" });
     if (p.lid.hingeNut && !d.hinge.fin) buy.push({ name: "Гайка DIN 934", spec: p.lid.hingeBolt, q: n, why: "завіси" });
   }
   if (d.latch) {
@@ -94,7 +95,7 @@ export function bom(p0: CaseParams, d0: Derived): Bom {
     const n = 2 * d.sideHandles.sides.length;
     if (d.sideHandles.fold) {
       const why = d.sideHandles.thin ? "вісь складних бічних ручок, 2 на ручку (у різьбу у вушках)" : "вісь складних бічних ручок, 2 на ручку";
-      buy.push({ name: "Болт DIN 912", spec: `${p.sideHandles.screw} × ${d.sideHandles.bolt}`, q: n, why });
+      buy.push({ name: "Гвинт DIN 912", spec: `${p.sideHandles.screw} × ${d.sideHandles.bolt}`, q: n, why });
       if (d.sideHandles.nutOn) buy.push({ name: "Гайка DIN 934", spec: p.sideHandles.screw, q: n, why: "у внутрішніх вушках бічних ручок" });
     } else {
       buy.push({ name: "Гвинт DIN 912", spec: `${p.sideHandles.screw} × ${d.sideHandles.screwLength}`, q: n, why: d.sideHandles.nutOn ? "бічні ручки, 2 на ручку" : "бічні ручки, 2 на ручку (у різьбу в стінці)" });
@@ -142,7 +143,24 @@ export function bom(p0: CaseParams, d0: Derived): Bom {
       }
     });
   }
-  return { print, buy };
+  return { print, buy: mergeBuy(buy) };
+}
+
+/**
+ * Однакові деталі (назва й розмір) — одним рядком: кількість сумується, у
+ * «навіщо» — кожне призначення зі своєю кількістю, щоб купити одним пакетом.
+ */
+function mergeBuy(buy: BomBuy[]): BomBuy[] {
+  const groups = new Map<string, BomBuy[]>();
+  for (const x of buy) {
+    const key = `${x.name}\u0000${x.spec}`;
+    const g = groups.get(key);
+    if (g) g.push(x);
+    else groups.set(key, [x]);
+  }
+  return [...groups.values()].map((g) =>
+    g.length === 1 ? g[0] : { ...g[0], q: g.reduce((a, x) => a + x.q, 0), why: g.map((x) => `${x.why} — ${x.q}`).join("; ") },
+  );
 }
 
 /** Кількість деталей для друку й сторонніх деталей (бейджі вкладки). */

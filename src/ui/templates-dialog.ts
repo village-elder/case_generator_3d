@@ -15,7 +15,7 @@ import { blankParams, TEMPLATE_CATS, TEMPLATES, templateParams, type CaseTemplat
 const LID: Record<CaseParams["lid"]["type"], string> = {
   overlap: "накладна",
   hingePrinted: "на друкованих завісах",
-  hingeBolt: "на завісах із болтом",
+  hingeBolt: "на завісах із гвинтами",
   sliding: "висувна",
   slideCap: "насувна (висувна зовнішня)",
   none: "без кришки (штабель)",

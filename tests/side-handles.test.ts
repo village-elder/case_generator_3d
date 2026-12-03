@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import Module, { type ManifoldToplevel } from "manifold-3d";
 import { unzipSync } from "fflate";
-import { bom } from "../src/model/bom.js";
+import { bom, type Bom } from "../src/model/bom.js";
 import { exportCase } from "../src/model/export.js";
 import { buildCase, sideFoldBail, sideHandleForPrint, Scope } from "../src/model/geometry.js";
 import { deriveGeometry, normalizeParams, type RawParams } from "../src/model/params.js";
@@ -22,6 +22,16 @@ const withScope = <T>(fn: (s: Scope) => T): T => {
     s.free();
   }
 };
+
+
+/** Покупне по призначеннях: об'єднаний рядок («a — 4; b — 2») — назад на окремі. */
+function uses(b: Bom): { name: string; why: string; q: number }[] {
+  return b.buy.flatMap((x) => {
+    const parts = x.why.split("; ").map((w) => /^(.*) — (\d+)$/.exec(w));
+    if (parts.length < 2 || parts.some((m) => !m)) return [{ name: x.name, why: x.why, q: x.q }];
+    return parts.map((m) => ({ name: x.name, why: m![1], q: Number(m![2]) }));
+  });
+}
 
 describe("бічні ручки", () => {
   for (const raw of [
@@ -74,7 +84,7 @@ describe("бічні ручки", () => {
     expect(d.outer.length).toBeCloseTo(d.shell.length + 50, 5);
     const b = bom(p, d);
     expect(b.print.find((x) => x.file === "бічна-ручка.stl")?.q).toBe(2);
-    expect(b.buy.filter((x) => x.why.startsWith("бічні ручки")).map((x) => x.q)).toEqual([4, 4]);
+    expect(uses(b).filter((x) => x.why.startsWith("бічні ручки")).map((x) => x.q)).toEqual([4, 4]);
     expect(decodeParams(`?${encodeParams(p)}`)).toEqual(p);
     const one = normalizeParams({ sideHandles: { enabled: true, sides: { left: false, right: true } } });
     expect(deriveGeometry(one).outer.length).toBeCloseTo(deriveGeometry(one).shell.length + 25, 5);
@@ -176,13 +186,13 @@ describe("бічні ручки", () => {
     }, 30000);
   }
 
-  it("складні: комплект і ZIP — дужка, болти й гайки, без гвинтів у стінку", () => {
+  it("складні: комплект і ZIP — дужка, гвинти й гайки, без гвинтів у стінку", () => {
     const p = normalizeParams({ height: 60, sideHandles: { enabled: true, type: "fold" } });
     const d = deriveGeometry(p);
     const b = bom(p, d);
     expect(b.print.find((x) => x.file === "бічна-ручка.stl")?.q).toBe(2);
-    expect(b.buy.filter((x) => x.why.includes("бічн")).map((x) => [x.name, x.q])).toEqual([
-      ["Болт DIN 912", 4],
+    expect(uses(b).filter((x) => x.why.includes("бічн")).map((x) => [x.name, x.q])).toEqual([
+      ["Гвинт DIN 912", 4],
       ["Гайка DIN 934", 4],
     ]);
     expect(d.outer.length).toBeCloseTo(d.shell.length + 2 * d.sideHandles!.protrude, 5);
